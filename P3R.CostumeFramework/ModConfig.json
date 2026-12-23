@@ -2,7 +2,7 @@
   "ModId": "P3R.CostumeFramework",
   "ModName": "Costume Framework for P3R",
   "ModAuthor": "RyoTune",
-  "ModVersion": "1.12.1",
+  "ModVersion": "1.12.2",
   "ModDescription": "Streamlines and enhances outfit mods!",
   "ModDll": "P3R.CostumeFramework.dll",
   "ModIcon": "Preview.png",
@@ -80,15 +80,6 @@
             "AssetFileName": "Mod.zip"
           },
           "ReleaseMetadataName": "Ryo.Reloaded.ReleaseMetadata.json"
-        },
-        "Unreal.UE4SS.Reloaded": {
-          "Config": {
-            "UserName": "MadMax1960",
-            "RepositoryName": "Unreal.UE4SS.Reloaded",
-            "UseReleaseTag": true,
-            "AssetFileName": "Mod.zip"
-          },
-          "ReleaseMetadataName": "Unreal.UE4SS.Reloaded.ReleaseMetadata.json"
         },
         "Unreal.AtlusScript.Reloaded": {
           "Config": {
@@ -170,6 +161,15 @@
             "AssetFileName": "Mod.zip"
           },
           "ReleaseMetadataName": "p3rpc.asyncassetloader.ReleaseMetadata.json"
+        },
+        "riri.bpmodloader": {
+          "Config": {
+            "UserName": "Rirurin",
+            "RepositoryName": "riri.bpmodloader",
+            "UseReleaseTag": true,
+            "AssetFileName": "riri.bpmodloader.zip"
+          },
+          "ReleaseMetadataName": "riri.bpmodloader.ReleaseMetadata.json"
         }
       }
     },
@@ -208,8 +208,8 @@
     "p3rpc.nativetypes",
     "Reloaded.Memory.SigScan.ReloadedII",
     "reloaded.sharedlib.hooks",
+    "riri.bpmodloader",
     "Ryo.Reloaded",
-    "Unreal.UE4SS.Reloaded",
     "Unreal.AtlusScript.Reloaded",
     "Unreal.ObjectsEmitter.Reloaded",
     "UE.Toolkit.Reloaded"

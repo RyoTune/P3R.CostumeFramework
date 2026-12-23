@@ -10,6 +10,8 @@ using Reloaded.Mod.Interfaces;
 using Reloaded.Mod.Interfaces.Internal;
 using Ryo.Interfaces;
 using p3rpc.asyncassetloader.Interfaces;
+using riri.bpmodloader.Interfaces;
+using UE.Toolkit.Core.Types.Unreal.Factories;
 using UE.Toolkit.Interfaces;
 using Unreal.AtlusScript.Interfaces;
 using Unreal.ObjectsEmitter.Interfaces;
@@ -36,6 +38,7 @@ public class Mod : ModBase, IExports
     private readonly CostumeMusicService costumeMusic;
     private readonly CostumeRyoService costumeRyo;
     private readonly CostumeOverridesRegistry costumeOverrides;
+    private readonly CostumePhysicsService costumePhysics;
 
     public Mod(ModContext context)
     {
@@ -65,7 +68,9 @@ public class Mod : ModBase, IExports
         this.modLoader.GetController<IUnrealObjects>().TryGetTarget(out var toolkitObjects);
         this.modLoader.GetController<IUnrealClasses>().TryGetTarget(out var toolkitClasses);
         this.modLoader.GetController<IUnrealSpawning>().TryGetTarget(out var toolkitSpawning);
+        this.modLoader.GetController<IUnrealFactory>().TryGetTarget(out var toolkitFactory);
         this.modLoader.GetController<IAssetLoader>().TryGetTarget(out var assetLoader);
+        this.modLoader.GetController<IBPModLoader>().TryGetTarget(out var bpModLoader);
 
         var enabledMods = this.modLoader.GetAppConfig().EnabledMods;
         var eoEnabled = enabledMods.Contains("p3r.skins.extendedoutfits");
@@ -76,6 +81,7 @@ public class Mod : ModBase, IExports
         this.costumeDesc = new(atlusAssets!);
         this.costumeMusic = new(bgme!, battleThemes!, this.costumeRegistry);
         this.costumeRyo = new(ryo!);
+        this.costumePhysics = new(toolkitObjects, toolkitFactory, bpModLoader);
         this.costumes = new(uobjects!, unreal!, dataTables!, this.costumeRegistry, this.costumeOverrides, this.costumeDesc,
             this.costumeMusic, this.costumeRyo, femcEnabled, toolkitMemory!, toolkitClasses!, toolkitObjects!, toolkitSpawning!,
             assetLoader!);
